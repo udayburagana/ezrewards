@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { audienceCards } from "./content";
 import { SectionEyebrow } from "./primitives";
 import styles from "./homepage.module.css";
@@ -11,7 +12,10 @@ export function AudienceSection() {
         <div className={styles.audienceGrid}>
           {audienceCards.map((card) => (
             <article data-testid="audience-card" key={card.title} className={`${styles.audienceCard} ${styles[card.color]}`}>
-              <span aria-hidden>↗</span><div><h3>{card.title}</h3><p>{card.description}</p></div>
+              <span data-testid="audience-icon" className={styles.audienceIcon} aria-hidden="true">
+                <Image src={card.icon} alt="" width={20} height={20} />
+              </span>
+              <div><h3>{card.title}</h3><p>{card.description}</p></div>
             </article>
           ))}
         </div>

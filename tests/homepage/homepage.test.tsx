@@ -29,6 +29,32 @@ describe("EzRewards homepage", () => {
     expect(screen.getAllByTestId("audience-card")).toHaveLength(4);
   });
 
+  it("renders the four Figma audience icons instead of angled arrows", () => {
+    render(<Homepage />);
+
+    const expectedIcons = [
+      "audience-hr-people.svg",
+      "audience-founders.svg",
+      "audience-operations.svg",
+      "audience-admins.svg",
+    ];
+    const cards = screen.getAllByTestId("audience-card");
+
+    expect(cards).toHaveLength(expectedIcons.length);
+    cards.forEach((card, index) => {
+      const icon = within(card).getByTestId("audience-icon");
+      const image = icon.querySelector("img");
+
+      expect(image).not.toBeNull();
+      expect(image).toHaveAttribute(
+        "src",
+        expect.stringContaining(expectedIcons[index]),
+      );
+      expect(image).toHaveAttribute("alt", "");
+      expect(card).not.toHaveTextContent("↗");
+    });
+  });
+
   it("connects the main navigation to page sections", () => {
     render(<Homepage />);
 

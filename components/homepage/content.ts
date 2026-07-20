@@ -60,8 +60,8 @@ export const featureShowcases: FeatureShowcaseProps[] = [
 ];
 
 export const audienceCards = [
-  { title: "HR + People", description: "Shape culture without chasing five tools.", color: "lime" },
-  { title: "Founders", description: "See the signals behind the sentiment.", color: "coral" },
-  { title: "Operations", description: "Keep the moving parts under control.", color: "teal" },
-  { title: "Admins", description: "Run the everyday work with clarity.", color: "purple" },
+  { title: "HR + People", description: "Shape culture without chasing five tools.", color: "lime", icon: "/figma/homepage/audience-hr-people.svg" },
+  { title: "Founders", description: "See the signals behind the sentiment.", color: "coral", icon: "/figma/homepage/audience-founders.svg" },
+  { title: "Operations", description: "Keep the moving parts under control.", color: "teal", icon: "/figma/homepage/audience-operations.svg" },
+  { title: "Admins", description: "Run the everyday work with clarity.", color: "purple", icon: "/figma/homepage/audience-admins.svg" },
 ];
