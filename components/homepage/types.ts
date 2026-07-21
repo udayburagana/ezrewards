@@ -9,6 +9,11 @@ export type FeatureShowcaseProps = {
   mediaSide: "left" | "right";
   tags?: string[];
   cta?: { label: string; href: string };
+  decorations?: Array<{
+    src: string;
+    position: "topRight" | "bottomRight" | "bottomLeft";
+    rotation: number;
+  }>;
 };
 
 export type OffsetButtonProps = {

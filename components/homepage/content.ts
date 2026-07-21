@@ -33,6 +33,23 @@ export const featureShowcases: FeatureShowcaseProps[] = [
     mediaAlt: "EzRewards recognition feed",
     mediaSide: "right",
     tags: ["Ownership", "Empathy", "Craft"],
+    decorations: [
+      {
+        src: "/figma/homepage/recognition-decoration-top-right.svg",
+        position: "topRight",
+        rotation: -18.58,
+      },
+      {
+        src: "/figma/homepage/recognition-decoration-bottom-right.svg",
+        position: "bottomRight",
+        rotation: -53.83,
+      },
+      {
+        src: "/figma/homepage/recognition-decoration-bottom-left.svg",
+        position: "bottomLeft",
+        rotation: 0,
+      },
+    ],
   },
   {
     id: "pricing",

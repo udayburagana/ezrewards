@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { featureShowcases } from "./content";
 import { FeatureShowcase } from "./FeatureShowcase";
+import { RecognitionEntrance } from "./RecognitionEntrance";
 import styles from "./homepage.module.css";
 
 type FeatureStackPanelStyle = CSSProperties & {
@@ -15,6 +16,8 @@ export function FeatureStack() {
           "--feature-stack-index": index,
         };
 
+        const showcase = <FeatureShowcase {...feature} />;
+
         return (
           <div
             className={styles.featureStackPanel}
@@ -22,7 +25,11 @@ export function FeatureStack() {
             key={feature.id}
             style={panelStyle}
           >
-            <FeatureShowcase {...feature} />
+            {feature.id === "product" ? (
+              <RecognitionEntrance>{showcase}</RecognitionEntrance>
+            ) : (
+              showcase
+            )}
           </div>
         );
       })}

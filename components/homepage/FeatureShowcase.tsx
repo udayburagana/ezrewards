@@ -1,10 +1,11 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { FeatureShowcaseProps } from "./types";
 import { Pill, SectionEyebrow } from "./primitives";
 import styles from "./homepage.module.css";
 
 export function FeatureShowcase(props: FeatureShowcaseProps) {
-  const sectionClass = `${styles.featureSection} ${styles[props.background]}`;
+  const sectionClass = `${styles.featureSection} ${styles[props.background]} ${props.decorations ? styles.recognitionSection : ""}`;
   const copy = (
     <div className={styles.featureCopy}>
       <SectionEyebrow>{props.eyebrow}</SectionEyebrow>
@@ -20,5 +21,26 @@ export function FeatureShowcase(props: FeatureShowcaseProps) {
     </div>
   );
 
-  return <section id={props.id} className={sectionClass}><div className={styles.featureInner}>{props.mediaSide === "left" ? <>{media}{copy}</> : <>{copy}{media}</>}</div></section>;
+  return (
+    <section id={props.id} className={sectionClass}>
+      <div className={styles.featureInner}>
+        {props.mediaSide === "left" ? <>{media}{copy}</> : <>{copy}{media}</>}
+      </div>
+      {props.decorations?.map((decoration) => (
+        <div
+          aria-hidden="true"
+          className={`${styles.recognitionDecoration} ${styles[decoration.position]}`}
+          data-testid="recognition-decoration"
+          key={decoration.position}
+        >
+          <span
+            className={styles.recognitionDecorationArtwork}
+            style={{ "--recognition-decoration-rotation": `${decoration.rotation}deg` } as CSSProperties}
+          >
+            <Image src={decoration.src} alt="" width={80} height={80} />
+          </span>
+        </div>
+      ))}
+    </section>
+  );
 }
