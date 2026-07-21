@@ -20,6 +20,6 @@ export type OffsetButtonProps = {
   href?: string;
   type?: "button" | "submit";
   children: React.ReactNode;
-  variant?: "lime" | "paper";
+  variant?: "lime" | "paper" | "outline";
   className?: string;
 };

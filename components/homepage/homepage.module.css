@@ -57,3 +57,55 @@
 @media(max-width:1099px){.recognitionEntrance{--recognition-content-distance:min(55vw,480px);--recognition-decoration-distance:140px}.recognitionSection .featureInner{grid-template-columns:1fr;gap:clamp(16px,3svh,28px);padding:clamp(30px,6svh,60px) 40px}.recognitionSection .featureMedia{height:100%;padding-top:0}.recognitionDecoration{width:64px!important;height:64px!important}.recognitionDecorationArtwork{width:64px;height:64px}.recognitionDecoration.topRight{top:18px;right:24px;left:auto}.recognitionDecoration.bottomRight{right:24px;bottom:24px;left:auto}.recognitionDecoration.bottomLeft{bottom:24px;left:24px}}
 @media(max-width:640px){.recognitionEntrance{--recognition-content-distance:85vw;--recognition-decoration-distance:96px}.recognitionSection .featureInner{gap:clamp(12px,2.5svh,20px);padding:clamp(22px,4.5svh,36px) 20px}.recognitionDecoration{width:52px!important;height:52px!important}.recognitionDecorationArtwork{width:52px;height:52px}.recognitionDecoration.topRight{top:16px;right:20px}.recognitionDecoration.bottomRight{right:20px;bottom:20px}.recognitionDecoration.bottomLeft{bottom:20px;left:20px}}
 @media(prefers-reduced-motion:reduce){.recognitionEntrance .featureCopy,.recognitionEntrance .featureMedia,.recognitionEntrance .recognitionDecoration{transition:none!important;transform:translate3d(0,0,0)!important;will-change:auto}}
+
+/* Updated Figma frame 119:407 */
+.desktopNav a,.footerNav a{color:var(--ink);text-decoration:none}
+.header .offsetButton{font-family:var(--font-body),sans-serif;font-size:14px;font-weight:500}
+.mobileNav>a:not(.offsetButton){color:var(--ink);text-decoration:none}
+
+.offsetButton{font-family:var(--font-body),sans-serif}
+.outlineButton{border:2px solid var(--lime);background:#fff;box-shadow:none;color:#111113}
+.arrowLink{min-width:0;padding:12px 24px;border-bottom:2px solid var(--lime);font-family:var(--font-body),sans-serif;font-size:16px;font-weight:500;line-height:24px;text-decoration:none}
+.heroActions>.offsetButton{min-width:187.69px;padding:15px 24px;font-size:16px;font-weight:500;line-height:19px}
+.heroActions>.arrowLink{padding:12px 24px}
+
+.rewardBadge,.ownershipBadge,.cheersBadge,.heroStar{animation:none;will-change:auto}
+.rewardBadge{transform:none}
+.rewardBadgeArtwork{--hero-artwork-start:10deg;--hero-artwork-end:5deg;display:flex;align-items:center;justify-content:center;gap:12px}
+.ownershipBadgeArtwork,.cheersBadgeArtwork,.heroStarArtwork{--hero-artwork-start:0deg;--hero-artwork-end:-5deg;display:block;width:100%;height:auto}
+.rewardBadgeArtwork,.ownershipBadgeArtwork,.cheersBadgeArtwork,.heroStarArtwork{animation:heroArtworkTilt 2s cubic-bezier(.5,0,.5,1) infinite alternate;transform-origin:center;will-change:transform}
+@keyframes heroArtworkTilt{0%{transform:rotate(var(--hero-artwork-start))}100%{transform:rotate(var(--hero-artwork-end))}}
+
+.loopSection{padding:100px 0}
+.featureSection.coral,.audienceCard.coral{background:#f37c73}
+.featureSection.purple,.audienceCard.purple{background:#a78bfa}
+.audienceCard.teal{background:#3fd7c0}
+.audience{padding:100px 0}
+.audience h2{margin:23px 0 0;letter-spacing:-1.76px}
+.audienceGrid{margin-top:36.81px}
+.audienceCard{border-width:1px}
+
+.earlyCopy h2{display:flex;flex-direction:column}
+.earlyCopy h2 span{white-space:nowrap}
+
+.footerTitle{display:flex;flex-direction:column;gap:20px}
+.footerTitle strong{height:200px;font-size:230px;line-height:200px}
+.footerMain{min-height:129px;margin-top:40px}
+.footerIntro{height:auto}
+.footerFields input{padding-inline:16px}
+
+.recognitionEntrance{--recognition-progress:1;--recognition-copy-progress:.55;--recognition-top-progress:.75;--recognition-bottom-right-progress:.85;--recognition-bottom-left-progress:.9}
+.recognitionSection .featureCopy,.recognitionSection .featureMedia,.recognitionDecoration{animation-duration:1s;animation-delay:calc(var(--recognition-progress) * -1s);animation-fill-mode:both;animation-play-state:paused;transition:none;will-change:transform}
+.recognitionSection .featureCopy{animation-name:recognitionCopyScroll}
+.recognitionSection .featureMedia{animation-name:recognitionMediaScroll}
+.recognitionDecoration.topRight{animation-name:recognitionTopScroll}
+.recognitionDecoration.bottomRight{animation-name:recognitionBottomRightScroll}
+.recognitionDecoration.bottomLeft{animation-name:recognitionBottomLeftScroll}
+@keyframes recognitionCopyScroll{0%{transform:translate3d(calc(-1 * var(--recognition-content-distance)),0,0);animation-timing-function:cubic-bezier(.42,0,.58,1)}55%,100%{transform:translate3d(0,0,0)}}
+@keyframes recognitionMediaScroll{0%{transform:translate3d(var(--recognition-content-distance),0,0);animation-timing-function:cubic-bezier(.42,0,.58,1)}55%,100%{transform:translate3d(0,0,0)}}
+@keyframes recognitionTopScroll{0%,20%{transform:translate3d(0,calc(-1 * var(--recognition-decoration-distance)),0);animation-timing-function:ease-out}75%,100%{transform:translate3d(0,0,0)}}
+@keyframes recognitionBottomRightScroll{0%,30%{transform:translate3d(0,var(--recognition-decoration-distance),0);animation-timing-function:ease-out}85%,100%{transform:translate3d(0,0,0)}}
+@keyframes recognitionBottomLeftScroll{0%,40%{transform:translate3d(calc(-1 * var(--recognition-decoration-distance)),var(--recognition-decoration-distance),0);animation-timing-function:ease-out}90%,100%{transform:translate3d(0,0,0)}}
+
+@media(max-width:640px){.earlyCopy h2{display:block}.earlyCopy h2 span{white-space:normal}.earlyCopy h2 span+span::before{content:" "}.footerTitle strong{font-size:17vw;line-height:1.2}.rewardBadgeArtwork{gap:8px}}
+@media(prefers-reduced-motion:reduce){.rewardBadgeArtwork,.ownershipBadgeArtwork,.cheersBadgeArtwork,.heroStarArtwork{animation:none!important;transform:rotate(var(--hero-artwork-end))}.recognitionEntrance{--recognition-progress:1}.recognitionSection .featureCopy,.recognitionSection .featureMedia,.recognitionDecoration{animation-delay:-1s!important;will-change:auto}}

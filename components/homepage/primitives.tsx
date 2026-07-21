@@ -15,9 +15,14 @@ export function SectionEyebrow({ children, light = false }: { children: React.Re
 }
 
 export function OffsetButton({ href, children, type = "button", variant = "lime", className }: OffsetButtonProps) {
-  const classes = cx(styles.offsetButton, variant === "paper" && styles.paperButton, className);
+  const classes = cx(
+    styles.offsetButton,
+    variant === "paper" && styles.paperButton,
+    variant === "outline" && styles.outlineButton,
+    className,
+  );
   return href ? (
-    <a className={classes} href={href}>{children}</a>
+    <a className={classes} data-variant={variant} href={href}>{children}</a>
   ) : (
     <button className={classes} type={type}>{children}</button>
   );
@@ -25,7 +30,7 @@ export function OffsetButton({ href, children, type = "button", variant = "lime"
 
 export function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a className={styles.arrowLink} href={href}>
+    <a className={`${styles.offsetButton} ${styles.outlineButton} ${styles.arrowLink}`} data-variant="outline" href={href}>
       <span>{children}</span>
       <Image src="/figma/homepage/arrow-up-right.svg" alt="" width={24} height={24} />
     </a>

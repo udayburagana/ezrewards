@@ -25,7 +25,7 @@ export function FooterSignup() {
     <form className={styles.footerSignup} onSubmit={submit} noValidate>
       <div className={styles.footerFields}>
         <label className={styles.srOnly} htmlFor="footerEmail">Email address</label>
-        <input id="footerEmail" name="footerEmail" type="email" placeholder="Enter your email address" aria-invalid={Boolean(error)} />
+        <input id="footerEmail" name="footerEmail" type="email" placeholder="Enter your work email address" aria-invalid={Boolean(error)} />
         <button type="submit">Join the Waitlist</button>
       </div>
       {error && <p className={styles.footerError}>{error}</p>}
@@ -36,7 +36,7 @@ export function FooterSignup() {
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.footerTitle}><div /><strong>EZREWARDS</strong></div>
+      <div className={styles.footerTitle}><strong>EZREWARDS</strong><div /></div>
       <div className={styles.footerMain}>
         <div className={styles.footerIntro}>
           <Image src="/figma/homepage/brand-mark.svg" alt="" width={36} height={26} />

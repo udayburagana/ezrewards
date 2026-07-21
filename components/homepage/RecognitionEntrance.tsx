@@ -1,70 +1,67 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import type { CSSProperties } from "react";
 import styles from "./homepage.module.css";
 
-type EntranceState = "idle" | "waiting" | "entered";
-
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-const ENTER_THRESHOLD = 0.25;
+const START_VIEWPORT_RATIO = 0.85;
+const END_VIEWPORT_RATIO = 0.2;
+
+type RecognitionStyle = CSSProperties & { "--recognition-progress": number };
+
+function progressForTop(top: number, viewportHeight: number) {
+  const start = viewportHeight * START_VIEWPORT_RATIO;
+  const end = viewportHeight * END_VIEWPORT_RATIO;
+  return Math.min(1, Math.max(0, (start - top) / (start - end)));
+}
 
 export function RecognitionEntrance({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<EntranceState>("idle");
   const rootRef = useRef<HTMLDivElement>(null);
-  const hasEnteredRef = useRef(false);
 
   useEffect(() => {
-    let isActive = true;
+    const root = rootRef.current;
+    if (!root) return;
+
     const reduceMotion =
       typeof window.matchMedia !== "function" ||
       window.matchMedia(REDUCED_MOTION_QUERY).matches;
 
-    if (reduceMotion || typeof IntersectionObserver !== "function") {
-      hasEnteredRef.current = true;
-      queueMicrotask(() => {
-        if (isActive) setState("entered");
-      });
-      return () => {
-        isActive = false;
-      };
+    if (reduceMotion) {
+      root.style.setProperty("--recognition-progress", "1");
+      return;
     }
 
-    queueMicrotask(() => {
-      if (isActive) setState("waiting");
-    });
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (
-          hasEnteredRef.current ||
-          !entry.isIntersecting ||
-          entry.intersectionRatio < ENTER_THRESHOLD
-        ) {
-          return;
-        }
+    let frameId = 0;
+    const update = () => {
+      frameId = 0;
+      const progress = progressForTop(
+        root.getBoundingClientRect().top,
+        window.innerHeight,
+      );
+      root.style.setProperty("--recognition-progress", String(progress));
+    };
+    const scheduleUpdate = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(update);
+    };
 
-        hasEnteredRef.current = true;
-        setState("entered");
-        observer.disconnect();
-      },
-      { threshold: [0, ENTER_THRESHOLD] },
-    );
-
-    if (rootRef.current) {
-      observer.observe(rootRef.current);
-    }
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    scheduleUpdate();
 
     return () => {
-      isActive = false;
-      observer.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frameId) window.cancelAnimationFrame(frameId);
     };
   }, []);
 
   return (
     <div
       className={styles.recognitionEntrance}
-      data-state={state}
       data-testid="recognition-entrance"
       ref={rootRef}
+      style={{ "--recognition-progress": 1 } as RecognitionStyle}
     >
       {children}
     </div>

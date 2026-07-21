@@ -5,16 +5,15 @@ import { EarlyAccessSection } from "@/components/homepage/EarlyAccessSection";
 import { FooterSignup } from "@/components/homepage/SiteFooter";
 
 describe("EarlyAccessSection", () => {
-  it("preserves the heading copy and desktop break before can see", () => {
+  it("preserves the heading copy in two controlled desktop lines", () => {
     render(<EarlyAccessSection />);
     const heading = screen.getByRole("heading", {
       name: "Build a culture people can see.",
     });
 
     expect(heading).toHaveTextContent("Build a culture people can see.");
-    expect(heading.querySelector("br")?.className).toContain(
-      "earlyDesktopBreak",
-    );
+    expect(heading.querySelectorAll("span")).toHaveLength(2);
+    expect(heading.querySelectorAll("span")[1]).toHaveTextContent("can see.");
     const description = screen.getByText(
       /Share a few details about your company\./,
     );

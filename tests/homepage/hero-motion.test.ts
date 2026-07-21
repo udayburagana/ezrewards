@@ -7,48 +7,27 @@ const css = readFileSync(
 );
 
 describe("Hero ambient motion", () => {
-  it.each([
-    ["rewardBadge", "rewardFloat", "6.5s"],
-    ["ownershipBadge", "ownershipFloat", "5.2s"],
-    ["cheersBadge", "cheersFloat", "7.8s"],
-    ["heroStar", "starFloat", "4.7s"],
-  ])("assigns %s an independent transform animation", (selector, name, duration) => {
-    expect(css).toMatch(
-      new RegExp(
-        `\\.${selector}\\{[^}]*animation:${name} ${duration} ease-in-out infinite alternate`,
-      ),
-    );
+  it("uses one shared two-second boomerang animation for all four decorations", () => {
+    expect(css).toContain("animation:heroArtworkTilt 2s cubic-bezier(.5,0,.5,1) infinite alternate");
+    expect(css).toContain(".rewardBadgeArtwork,.ownershipBadgeArtwork,.cheersBadgeArtwork,.heroStarArtwork");
+    expect(css.match(/@keyframes heroArtworkTilt/g)).toHaveLength(1);
   });
 
-  it("keeps the dashboard outside the ambient animation system", () => {
+  it("uses the Figma rotation ranges without animating the dashboard", () => {
+    expect(css).toContain("--hero-artwork-start:10deg");
+    expect(css).toContain("--hero-artwork-end:5deg");
+    expect(css).toContain("--hero-artwork-start:0deg");
+    expect(css).toContain("--hero-artwork-end:-5deg");
+    expect(css).toMatch(/@keyframes heroArtworkTilt\{0%\{transform:rotate\(var\(--hero-artwork-start\)\)\}100%\{transform:rotate\(var\(--hero-artwork-end\)\)\}\}/);
+
     const dashboardRule = css.match(/\.heroDashboard\{([^}]*)\}/)?.[1] ?? "";
     expect(dashboardRule).not.toContain("animation:");
-    expect(dashboardRule).not.toContain("will-change:");
   });
 
-  it("uses transform-only keyframes", () => {
-    const keyframes = [
-      ...css.matchAll(
-        /@keyframes (?:rewardFloat|ownershipFloat|cheersFloat|starFloat)\{([\s\S]*?)\}\}/g,
-      ),
-    ];
-
-    expect(keyframes).toHaveLength(4);
-    for (const [, body] of keyframes) {
-      expect(body).toContain("transform:");
-      expect(body).not.toMatch(
-        /(?:width|height|top|right|bottom|left|margin|padding|opacity):/,
-      );
-    }
-  });
-
-  it("disables ambient animation for reduced motion and preserves the reward tilt", () => {
-    const reducedMotion =
-      css.match(/@media\(prefers-reduced-motion:reduce\)\{([\s\S]*)\}\s*$/)?.[1] ?? "";
-
+  it("disables hero motion for reduced-motion users", () => {
+    const reducedMotion = css.match(/@media\(prefers-reduced-motion:reduce\)\{([\s\S]*)\}\s*$/)?.[1] ?? "";
     expect(reducedMotion).toContain(
-      ".rewardBadge,.ownershipBadge,.cheersBadge,.heroStar{animation:none!important}",
+      ".rewardBadgeArtwork,.ownershipBadgeArtwork,.cheersBadgeArtwork,.heroStarArtwork{animation:none!important;transform:rotate(var(--hero-artwork-end))}",
     );
-    expect(reducedMotion).toContain(".rewardBadge{transform:rotate(10deg)}");
   });
 });

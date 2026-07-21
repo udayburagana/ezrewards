@@ -65,6 +65,14 @@ describe("EzRewards homepage", () => {
     expect(navigation.getByRole("link", { name: "About" })).toHaveAttribute("href", "#about");
   });
 
+  it("renders the updated hero actions and two-line early-access heading", () => {
+    render(<Homepage />);
+
+    expect(screen.getByRole("link", { name: "See how it works" })).toHaveAttribute("data-variant", "outline");
+    expect(screen.getByRole("heading", { name: "Build a culture people can see." }).querySelectorAll("span")).toHaveLength(2);
+    expect(screen.getByPlaceholderText("Enter your work email address")).toBeInTheDocument();
+  });
+
   it("exposes the mobile menu state accessibly", async () => {
     const user = userEvent.setup();
     render(<Homepage />);

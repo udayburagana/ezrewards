@@ -25,13 +25,21 @@ export function HeroSection() {
         <div className={styles.heroVisual}>
           <Image className={styles.heroDashboard} src="/figma/homepage/recognition-feed-dashboard.png" alt="EzRewards recognition feed dashboard" width={724} height={407} priority />
           <div className={styles.rewardBadge}>
-            <Image src="/figma/homepage/reward-sent-icon.svg" alt="" width={20} height={20} />
-            <strong>Reward Sent</strong>
+            <span className={styles.rewardBadgeArtwork}>
+              <Image src="/figma/homepage/reward-sent-icon.svg" alt="" width={20} height={20} />
+              <strong>Reward Sent</strong>
+            </span>
           </div>
-          <Image className={styles.ownershipBadge} src="/figma/homepage/ownership-badge.svg" alt="Ownership" width={150} height={72} />
-          <Image className={styles.cheersBadge} src="/figma/homepage/cheers-badge.svg" alt="12 cheers" width={110} height={110} />
+          <span className={styles.ownershipBadge}>
+            <Image className={styles.ownershipBadgeArtwork} src="/figma/homepage/ownership-badge.svg" alt="Ownership" width={150} height={72} />
+          </span>
+          <span className={styles.cheersBadge}>
+            <Image className={styles.cheersBadgeArtwork} src="/figma/homepage/cheers-badge.svg" alt="12 cheers" width={110} height={110} />
+          </span>
         </div>
-        <Image className={styles.heroStar} src="/figma/homepage/hero-star.svg" alt="" width={56} height={56} />
+        <span className={styles.heroStar}>
+          <Image className={styles.heroStarArtwork} src="/figma/homepage/hero-star.svg" alt="" width={56} height={56} />
+        </span>
       </div>
     </section>
   );

@@ -184,7 +184,8 @@ describe("Fragmented motion comparison", () => {
     expect(css).toContain("grid-template-columns:repeat(3,1fr)");
     expect(css).toContain("animation-duration:5.2s");
     expect(css).toContain("animation-play-state:paused");
-    expect(css).not.toContain("animation-delay:");
+    const fragmentedCss = css.split("/* Updated Figma frame 119:407 */")[0];
+    expect(fragmentedCss).not.toContain("animation-delay:");
     expect(css).toContain(
       ".fragmentedMotionTypedText,.fragmentedMotionMessageCursor{animation-timing-function:steps(27,end)}",
     );
